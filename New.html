@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Congratulations Harry! 🎉</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;900&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            overflow-x: hidden;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+            min-height: 100vh;
+            position: relative;
+        }
+
+        /* Animated Background Stars */
+        .stars {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .star {
+            position: absolute;
+            width: 2px;
+            height: 2px;
+            background: white;
+            border-radius: 50%;
+            animation: twinkle 3s infinite ease-in-out;
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.3; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.5); }
+        }
+
+        /* Main Container */
+        .container {
+            position: relative;
+            z-index: 1;
+            max-width: 500px;
+            margin: 0 auto;
+            padding: 20px;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* Welcome Screen */
+        .welcome-screen {
+            text-align: center;
+            animation: fadeInScale 1s ease-out;
+        }
+
+        @keyframes fadeInScale {
+            from {
+                opacity: 0;
+                transform: scale(0.8);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .trophy-icon {
+            font-size: 80px;
+            animation: bounce 2s infinite;
+            display: inline-block;
+            margin-bottom: 20px;
+            filter: drop-shadow(0 0 20px rgba(255, 215, 0, 0.6));
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .title {
+            font-family: 'Playfair Display', serif;
+            font-size: 48px;
+            font-weight: 900;
+            background: linear-gradient(135deg, #ffd700, #ffed4e, #ffd700);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 15px;
+            text-shadow: 0 0 30px rgba(255, 215, 0, 0.5);
+            animation: glow 2s infinite alternate;
+            line-height: 1.2;
+        }
+
+        @keyframes glow {
+            from { filter: drop-shadow(0 0 10px rgba(255, 215, 0, 0.5)); }
+            to { filter: drop-shadow(0 0 20px rgba(255, 215, 0, 0.8)); }
+        }
+
+        .name {
+            font-family: 'Playfair Display', serif;
+            font-size: 56px;
+            font-weight: 900;
+            color: #fff;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            animation: colorShift 3s infinite;
+        }
+
+        @keyframes colorShift {
+            0%, 100% { color: #fff; text-shadow: 0 0 20px rgba(255, 255, 255, 0.8); }
+            50% { color: #ffd700; text-shadow: 0 0 30px rgba(255, 215, 0, 0.8); }
+        }
+
+        .subtitle {
+            font-size: 20px;
+            color: #a0d2ff;
+            margin-bottom: 30px;
+            font-weight: 300;
+            animation: slideIn 1s ease-out 0.5s backwards;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Wishes List */
+        .wishes-list {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 20px;
+            padding: 30px 25px;
+            margin: 20px 0;
+            animation: slideIn 1s ease-out 0.8s backwards;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+        }
+
+        .wish-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+            animation: fadeInLeft 0.8s ease-out backwards;
+        }
+
+        .wish-item:nth-child(1) { animation-delay: 1s; }
+        .wish-item:nth-child(2) { animation-delay: 1.2s; }
+        .wish-item:nth-child(3) { animation-delay: 1.4s; }
+        .wish-item:nth-child(4) { animation-delay: 1.6s; }
+
+        @keyframes fadeInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .wish-icon {
+            font-size: 30px;
+            margin-right: 15px;
+            animation: rotate 3s infinite ease-in-out;
+        }
+
+        @keyframes rotate {
+            0%, 100% { transform: rotate(0deg); }
+            25% { transform: rotate(-10deg); }
+            75% { transform: rotate(10deg); }
+        }
+
+        .wish-text {
+            color: #fff;
+            font-size: 16px;
+            font-weight: 400;
+            text-align: left;
+            line-height: 1.5;
+        }
+
+        /* Magic Button */
+        .magic-button {
+            position: relative;
+            background: linear-gradient(135deg, #ff6b6b, #ff8e53);
+            color: white;
+            border: none;
+            padding: 18px 50px;
+            font-size: 20px;
+            font-weight: 700;
+            border-radius: 50px;
+            cursor: pointer;
+            margin-top: 30px;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 30px rgba(255, 107, 107, 0.4);
+            animation: pulse 2s infinite, slideIn 1s ease-out 1.8s backwards;
+            overflow: hidden;
+        }
+
+        .magic-button::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.3);
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+
+        .magic-button:hover::before {
+            width: 300px;
+            height: 300px;
+        }
+
+        .magic-button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 15px 40px rgba(255, 107, 107, 0.6);
+        }
+
+        .magic-button:active {
+            transform: scale(0.98);
+        }
+
+        .button-text {
+            position: relative;
+            z-index: 1;
+        }
+
+        @keyframes pulse {
+            0%, 100% { box-shadow: 0 10px 30px rgba(255, 107, 107, 0.4); }
+            50% { box-shadow: 0 10px 40px rgba(255, 107, 107, 0.7); }
+        }
+
+        /* Card Container */
+        .card-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.9);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            animation: fadeIn 0.5s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .card-container.active {
+            display: flex;
+        }
+
+        /* Outstanding Card */
+        .special-card {
+            position: relative;
+            width: 90%;
+            max-width: 450px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 30px;
+            padding: 40px 30px;
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.5);
+            animation: cardReveal 0.8s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            transform-style: preserve-3d;
+        }
+
+        @keyframes cardReveal {
+            from {
+                opacity: 0;
+                transform: scale(0.5) rotateY(-180deg);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1) rotateY(0deg);
+            }
+        }
+
+        .card-close {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: rgba(255, 255, 255, 0.3);
+            border: none;
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            font-size: 24px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .card-close:hover {
+            background: rgba(255, 255, 255, 0.5);
+            transform: rotate(90deg);
+        }
+
+        .card-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .card-emoji {
+            font-size: 70px;
+            animation: spin 4s linear infinite;
+            display: inline-block;
+        }
+
+        @keyframes spin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .card-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 36px;
+            font-weight: 900;
+            color: #fff;
+            margin-top: 20px;
+            text-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+        }
+
+        .card-content {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 30px 25px;
+            margin: 20px 0;
+        }
+
+        .message-item {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 25px;
+            animation: fadeInUp 0.8s ease-out backwards;
+        }
+
+        .message-item:nth-child(1) { animation-delay: 0.3s; }
+        .message-item:nth-child(2) { animation-delay: 0.5s; }
+        .message-item:nth-child(3) { animation-delay: 0.7s; }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .message-icon {
+            font-size: 35px;
+            margin-right: 15px;
+            flex-shrink: 0;
+        }
+
+        .message-text {
+            color: #fff;
+            font-size: 18px;
+            font-weight: 600;
+            line-height: 1.6;
+            text-align: left;
+        }
+
+        .card-footer {
+            text-align: center;
+            margin-top: 30px;
+            animation: fadeInUp 0.8s ease-out 0.9s backwards;
+        }
+
+        .footer-text {
+            color: #fff;
+            font-size: 16px;
+            font-weight: 300;
+            line-height: 1.8;
+            margin-bottom: 20px;
+        }
+
+        .love-text {
+            font-family: 'Playfair Display', serif;
+            font-size: 28px;
+            font-weight: 900;
+            color: #ffd700;
+            text-shadow: 0 0 20px rgba(255, 215, 0, 0.6);
+        }
+
+        /* Confetti Animation */
+        .confetti {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            background: #f0f;
+            animation: confetti-fall 3s linear infinite;
+        }
+
+        @keyframes confetti-fall {
+            to {
+                transform: translateY(100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 480px) {
+            .title {
+                font-size: 36px;
+            }
+
+            .name {
+                font-size: 42px;
+            }
+
+            .subtitle {
+                font-size: 18px;
+            }
+
+            .wishes-list {
+                padding: 25px 20px;
+            }
+
+            .wish-text {
+                font-size: 14px;
+            }
+
+            .magic-button {
+                padding: 16px 40px;
+                font-size: 18px;
+            }
+
+            .special-card {
+                padding: 35px 25px;
+            }
+
+            .card-title {
+                font-size: 30px;
+            }
+
+            .message-text {
+                font-size: 16px;
+            }
+
+            .love-text {
+                font-size: 24px;
+            }
+        }
+
+        @media (max-width: 360px) {
+            .title {
+                font-size: 32px;
+            }
+
+            .name {
+                font-size: 38px;
+            }
+
+            .card-title {
+                font-size: 26px;
+            }
+        }
+
+        /* Smooth Scrolling */
+        html {
+            scroll-behavior: smooth;
+        }
+    </style>
+</head>
+<body>
+    <!-- Animated Stars Background -->
+    <div class="stars" id="stars"></div>
+
+    <!-- Main Container -->
+    <div class="container">
+        <!-- Welcome Screen -->
+        <div class="welcome-screen">
+            <div class="trophy-icon">🏆</div>
+            <h1 class="title">Congratulations</h1>
+            <h2 class="name">Harry</h2>
+            <p class="subtitle">🎉 On Your New Job! 🎉</p>
+
+            <!-- Wishes List -->
+            <div class="wishes-list">
+                <div class="wish-item">
+                    <span class="wish-icon">✨</span>
+                    <span class="wish-text">May success follow you everywhere</span>
+                </div>
+                <div class="wish-item">
+                    <span class="wish-icon">🌟</span>
+                    <span class="wish-text">May you achieve all your dreams</span>
+                </div>
+                <div class="wish-item">
+                    <span class="wish-icon">💪</span>
+                    <span class="wish-text">May you grow stronger every day</span>
+                </div>
+                <div class="wish-item">
+                    <span class="wish-icon">🎯</span>
+                    <span class="wish-text">May happiness be your companion</span>
+                </div>
+            </div>
+
+            <!-- Magic Button -->
+            <button class="magic-button" onclick="openCard()">
+                <span class="button-text">✨ Open Special Message ✨</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- Card Container (Hidden Initially) -->
+    <div class="card-container" id="cardContainer" onclick="closeCardOnBackground(event)">
+        <div class="special-card" onclick="event.stopPropagation()">
+            <button class="card-close" onclick="closeCard()">×</button>
+            
+            <div class="card-header">
+                <div class="card-emoji">💝</div>
+                <h2 class="card-title">Special Wishes</h2>
+            </div>
+
+            <div class="card-content">
+                <div class="message-item">
+                    <span class="message-icon">😊</span>
+                    <span class="message-text">Hamesha Khush Raho</span>
+                </div>
+                <div class="message-item">
+                    <span class="message-icon">🏆</span>
+                    <span class="message-text">Hamesha Kamyab Raho</span>
+                </div>
+                <div class="message-item">
+                    <span class="message-icon">😄</span>
+                    <span class="message-text">Hamesha Muskurate Raho</span>
+                </div>
+            </div>
+
+            <div class="card-footer">
+                <p class="footer-text">
+                    Harry, you are truly special! Your success brings joy to everyone around you. 
+                    May this new chapter of your life be filled with endless opportunities, 
+                    beautiful moments, and incredible achievements.
+                </p>
+                <p class="love-text">We Love You! ❤️</p>
+                <p class="love-text" style="margin-top: 20px; font-size: 24px;">- From Laib 💫</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Create animated stars
+        function createStars() {
+            const starsContainer = document.getElementById('stars');
+            const numberOfStars = 100;
+
+            for (let i = 0; i < numberOfStars; i++) {
+                const star = document.createElement('div');
+                star.className = 'star';
+                star.style.left = Math.random() * 100 + '%';
+                star.style.top = Math.random() * 100 + '%';
+                star.style.animationDelay = Math.random() * 3 + 's';
+                star.style.animationDuration = (Math.random() * 2 + 2) + 's';
+                starsContainer.appendChild(star);
+            }
+        }
+
+        // Create confetti
+        function createConfetti() {
+            const colors = ['#ff6b6b', '#4ecdc4', '#45b7d1', '#ffd93d', '#6bcf7f', '#ff8b94'];
+            const confettiContainer = document.body;
+
+            for (let i = 0; i < 50; i++) {
+                setTimeout(() => {
+                    const confetti = document.createElement('div');
+                    confetti.className = 'confetti';
+                    confetti.style.left = Math.random() * 100 + 'vw';
+                    confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                    confetti.style.animationDelay = Math.random() * 2 + 's';
+                    confetti.style.animationDuration = (Math.random() * 2 + 3) + 's';
+                    confettiContainer.appendChild(confetti);
+
+                    setTimeout(() => confetti.remove(), 5000);
+                }, i * 50);
+            }
+        }
+
+        // Open card with animation
+        function openCard() {
+            const cardContainer = document.getElementById('cardContainer');
+            cardContainer.classList.add('active');
+            createConfetti();
+            document.body.style.overflow = 'hidden';
+        }
+
+        // Close card
+        function closeCard() {
+            const cardContainer = document.getElementById('cardContainer');
+            cardContainer.classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+
+        // Close card when clicking on background
+        function closeCardOnBackground(event) {
+            if (event.target.id === 'cardContainer') {
+                closeCard();
+            }
+        }
+
+        // Initialize
+        window.addEventListener('load', () => {
+            createStars();
+            setTimeout(createConfetti, 1000);
+        });
+
+        // Prevent body scroll when card is open
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                closeCard();
+            }
+        });
+    </script>
+</body>
+</html>

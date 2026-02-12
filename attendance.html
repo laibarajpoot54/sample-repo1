@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Attendance Management Application</title>
+
+  <!-- CSS -->
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      min-height: 100vh;
+      margin: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .app-container {
+      background: #ffffff;
+      width: 420px;
+      padding: 25px;
+      border-radius: 15px;
+      box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+    }
+
+    h2 {
+      text-align: center;
+      margin-bottom: 20px;
+      color: #333;
+    }
+
+    form {
+      display: flex;
+      gap: 10px;
+    }
+
+    input {
+      flex: 1;
+      padding: 10px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      font-size: 16px;
+    }
+
+    button {
+      padding: 10px 15px;
+      border: none;
+      border-radius: 8px;
+      font-size: 15px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .add-btn {
+      background: #667eea;
+      color: white;
+    }
+
+    .add-btn:hover {
+      background: #556cd6;
+    }
+
+    ul {
+      list-style: none;
+      padding: 0;
+      margin-top: 25px;
+    }
+
+    li {
+      background: #f4f6fb;
+      padding: 12px;
+      margin-bottom: 10px;
+      border-radius: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      animation: fadeIn 0.3s ease;
+    }
+
+    .delete-btn {
+      background: #ff4d4d;
+      color: white;
+      padding: 6px 10px;
+      border-radius: 6px;
+      font-size: 13px;
+    }
+
+    .delete-btn:hover {
+      background: #e63939;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(5px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .empty-text {
+      text-align: center;
+      color: #777;
+      margin-top: 20px;
+      font-size: 14px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="app-container">
+    <h2>📋 Attendance Management</h2>
+
+    <!-- Attendance Form -->
+    <form onsubmit="addAttendance(event)">
+      <input type="text" id="studentName" placeholder="Enter student name">
+      <button class="add-btn" type="submit">Add</button>
+    </form>
+
+    <!-- Attendance List -->
+    <ul id="attendanceList"></ul>
+
+    <p class="empty-text" id="emptyText">No attendance added yet</p>
+  </div>
+
+  <!-- JavaScript -->
+  <script>
+    let attendance = [];
+
+    function addAttendance(event) {
+      event.preventDefault();
+
+      const nameInput = document.getElementById("studentName");
+      const name = nameInput.value.trim();
+
+      if (name === "") {
+        alert("Please enter student name");
+        return;
+      }
+
+      attendance.push(name);
+      nameInput.value = "";
+      displayAttendance();
+    }
+
+    function deleteAttendance(index) {
+      attendance.splice(index, 1);
+      displayAttendance();
+    }
+
+    function displayAttendance() {
+      const list = document.getElementById("attendanceList");
+      const emptyText = document.getElementById("emptyText");
+
+      list.innerHTML = "";
+
+      if (attendance.length === 0) {
+        emptyText.style.display = "block";
+        return;
+      } else {
+        emptyText.style.display = "none";
+      }
+
+      attendance.forEach((name, index) => {
+        const li = document.createElement("li");
+        li.innerHTML = `
+          <span>${name}</span>
+          <button class="delete-btn" onclick="deleteAttendance(${index})">
+            Delete
+          </button>
+        `;
+        list.appendChild(li);
+      });
+    }
+  </script>
+
+</body>
+</html>
